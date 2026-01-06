@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@400;600;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Retro Arcade Palette */
+  --background: 260 30% 12%;   /* Deep Purple/Navy Background */
+  --foreground: 45 100% 90%;   /* Off-white/Yellowish text */
+  
+  --primary: 35 100% 55%;      /* Donald Pump Orange */
+  --primary-foreground: 260 30% 12%;
+  
+  --secondary: 180 80% 60%;    /* Cyan/Electric Blue Accent */
+  --secondary-foreground: 260 30% 12%;
+  
+  --destructive: 0 90% 60%;    /* Enemy/Danger Red */
+  --destructive-foreground: 0 0% 100%;
+  
+  --muted: 260 20% 20%;        /* Darker panel background */
+  --muted-foreground: 260 10% 70%;
+  
+  --accent: 290 80% 60%;       /* Power-up Purple/Pink */
+  --accent-foreground: 260 30% 12%;
+  
+  --popover: 260 25% 15%;
+  --popover-foreground: 45 100% 90%;
+  
+  --card: 260 25% 15%;
+  --card-foreground: 45 100% 90%;
+  
+  --border: 260 30% 30%;
+  --input: 260 30% 25%;
+  --ring: 35 100% 55%;
+  
+  --radius: 0.5rem;
+
+  --font-retro: 'Press Start 2P', cursive;
+  --font-sans: 'Outfit', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground overflow-hidden;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-retro);
+    @apply tracking-wider;
+  }
+}
+
+@layer utilities {
+  .text-shadow-retro {
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+  }
+  
+  .box-shadow-retro {
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.3);
+  }
+
+  .glow-primary {
+    filter: drop-shadow(0 0 10px hsl(var(--primary)));
+  }
+
+  .glow-accent {
+    filter: drop-shadow(0 0 10px hsl(var(--accent)));
+  }
+
+  .scanlines {
+    background: linear-gradient(
+      to bottom,
+      rgba(255,255,255,0),
+      rgba(255,255,255,0) 50%,
+      rgba(0,0,0,0.1) 50%,
+      rgba(0,0,0,0.1)
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+  }
+}
+
+/* Custom Scrollbar for high scores */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-muted;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-primary/50 hover:bg-primary rounded-full;
+}
